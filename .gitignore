@@ -1,0 +1,29 @@
+# ML checkpoints
+checkpoint-*/
+*/checkpoint-*/
+
+
+# Model files - too large for git
+sentiment-detector-emotion-model-final/
+sentiment-detector_emotion_model.zip
+sentiment-detector-emotion-model-final.zip/
+*.safetensors
+*.bin
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+.env
+venv/
+
+# Generated outputs
+evaluation_report.txt
+feedback_log.json
+tok_train/
+tok_val/
+tok_test/
+
+#temp files
+ab_comparison_report.txt
+sentiment-detector_whatsapp_synthetic.json

@@ -1,0 +1,678 @@
+{
+  "_comment": "sentiment-detector Sentiment Layer - Pure Evaluation Dataset. Zero overlap with GoEmotions training data. No data leakage. No selection bias.",
+
+  "_methodology": [
+    "This dataset is intentionally kept separate from the GoEmotions dataset used to train the pre-trained model.",
+    "Using the same data source for both model training and evaluation (data leakage) would inflate metrics and misrepresent real performance.",
+    "Using only filtered single-label examples (selection bias) would remove the hard cases and make evaluation unrealistically easy.",
+    "All examples come from two clean sources: (A) conflict coaching literature, and (B) team-written examples representing realistic sentiment-detector user messages.",
+    "A third pool of real sentiment-detector user messages is recommended as future work pending client approval (CJ)."
+  ],
+
+  "_sources": [
+    "POOL A - Literature: Transformation Academy (2026), Winer et al. (2025) Carnegie Mellon, PositivePsychology.com",
+    "POOL B - Team-written: written by the sentiment-detector capstone team to represent realistic messages from users aged 16-35 in a conflict coaching context. Not derived from any existing dataset."
+  ],
+
+  "_distribution": {
+    "anger": 29,
+    "anxiety": 27,
+    "sadness": 28,
+    "confusion": 25,
+    "connected": 17, 
+    "frustration": 25,
+    "guilt": 35,
+    "hopelessness": 25,
+    "joy": 23,
+    "neutral": 21,
+    "shame": 22,
+    "total": 267 
+  },
+
+  "test_cases": [
+
+    {"message": "When that happens, I feel frustrated and a bit invisible. It makes it harder for me to stay engaged.", "expected_emotion": "frustration", "pool": "literature", "source": "Transformation Academy (2026)"},
+    {"message": "I just want her to communicate better.", "expected_emotion": "frustration", "pool": "literature", "source": "Transformation Academy (2026)"},
+    {"message": "I feel a bit upset when we don't resolve our disagreements promptly, and it often leaves me feeling resentful.", "expected_emotion": "frustration", "pool": "literature", "source": "PositivePsychology.com"},
+    {"message": "Every time I bring it up my throat tightens and my mind goes blank.", "expected_emotion": "anxiety", "pool": "literature", "source": "Transformation Academy (2026)", "notes": "physical anxiety response"},
+    {"message": "I keep replaying the conversation in my head over and over.", "expected_emotion": "anxiety", "pool": "literature", "source": "Transformation Academy (2026)", "notes": "rumination"},
+
+      
+    {"message": "I'm so angry I can barely speak right now", "expected_emotion": "anger", "pool": "team_written"},
+    {"message": "I'm absolutely furious with how he treated me", "expected_emotion": "anger", "pool": "team_written"},
+    {"message": "I hate the way she always talks down to me", "expected_emotion": "anger", "pool": "team_written"},
+    {"message": "I'm so fed up with this whole situation", "expected_emotion": "anger", "pool": "team_written"},
+    {"message": "How dare he speak to me like that in front of everyone", "expected_emotion": "anger", "pool": "team_written"},
+    {"message": "I'm boiling inside, I can't even look at him right now", "expected_emotion": "anger", "pool": "team_written"},
+    {"message": "She embarrassed me in front of my whole family and I'm livid", "expected_emotion": "anger", "pool": "team_written"},
+    {"message": "I've never felt so disrespected in my life", "expected_emotion": "anger", "pool": "team_written"},
+    {"message": "I told him to stop and he just kept going, I'm so done", "expected_emotion": "anger", "pool": "team_written"},
+    {"message": "It makes me so mad that she acts like nothing happened", "expected_emotion": "anger", "pool": "team_written"},
+    {"message": "she did it AGAIN and i literally cannot deal rn", "expected_emotion": "anger", "pool": "whatsapp_style", "notes": "caps for emphasis, casual 'cannot deal', 'rn'"},
+    {"message": "im so done with him honestly like so done", "expected_emotion": "anger", "pool": "whatsapp_style"},
+    {"message": "that was so disrespectful idk why he thought that was ok", "expected_emotion": "anger", "pool": "whatsapp_style"},
+    {"message": "lol imagine doing that to someone who trusted you", "expected_emotion": "anger", "pool": "whatsapp_style", "notes": "lol used sarcastically to express anger"},
+    {"message": "i genuinely hate how he speaks to me sometimes", "expected_emotion": "anger", "pool": "whatsapp_style"},
+
+
+    {"message": "I've been crying all day and I can't stop", "expected_emotion": "sadness", "pool": "team_written"},
+    {"message": "I feel so empty since the breakup", "expected_emotion": "sadness", "pool": "team_written"},
+    {"message": "I miss them so much it physically hurts", "expected_emotion": "sadness", "pool": "team_written"},
+    {"message": "I feel so alone, like nobody really sees me", "expected_emotion": "sadness", "pool": "team_written"},
+    {"message": "I'm devastated by what happened last night", "expected_emotion": "sadness", "pool": "team_written"},
+    {"message": "I just lie in bed and can't find a reason to get up", "expected_emotion": "sadness", "pool": "team_written"},
+    {"message": "I thought we had something real and now it's just gone", "expected_emotion": "sadness", "pool": "team_written"},
+    {"message": "I haven't been able to eat properly in days, I'm just so sad", "expected_emotion": "sadness", "pool": "team_written"},
+    {"message": "I keep looking at old photos and it makes everything worse", "expected_emotion": "sadness", "pool": "team_written"},
+    {"message": "I feel like a part of me is missing since we stopped talking", "expected_emotion": "sadness", "pool": "team_written"},
+    {"message": "idk why i even bother anymore tbh", "expected_emotion": "sadness", "pool": "whatsapp_style"},
+    {"message": "everything just feels so heavy rn", "expected_emotion": "sadness", "pool": "whatsapp_style", "notes": "WhatsApp style — indirect, no explicit sad word"},
+    {"message": "cant stop crying and i dont even fully know why lol", "expected_emotion": "sadness", "pool": "whatsapp_style", "notes": "lol used as deflection, common in young users"},
+    {"message": "miss how things used to be between us so much", "expected_emotion": "sadness", "pool": "whatsapp_style"},
+    {"message": "just feel really empty today ngl", "expected_emotion": "sadness", "pool": "whatsapp_style"},
+
+
+    {"message": "I'm really anxious about the conversation I need to have tomorrow", "expected_emotion": "anxiety", "pool": "team_written"},
+    {"message": "I can't stop worrying about what they're going to say", "expected_emotion": "anxiety", "pool": "team_written"},
+    {"message": "I feel completely overwhelmed and I don't know what to do", "expected_emotion": "anxiety", "pool": "team_written"},
+    {"message": "I'm scared of how he's going to react when I tell him", "expected_emotion": "anxiety", "pool": "team_written"},
+    {"message": "My heart is racing just thinking about seeing her again", "expected_emotion": "anxiety", "pool": "team_written"},
+    {"message": "I keep imagining all the ways it could go wrong", "expected_emotion": "anxiety", "pool": "team_written"},
+    {"message": "I'm so stressed I can't sleep, just lying there thinking", "expected_emotion": "anxiety", "pool": "team_written"},
+    {"message": "I don't know how to bring it up without making things worse", "expected_emotion": "anxiety", "pool": "team_written"},
+    {"message": "What if I say the wrong thing and lose them completely", "expected_emotion": "anxiety", "pool": "team_written"},
+    {"message": "freaking out abt the conversation i have to have with her later", "expected_emotion": "anxiety", "pool": "whatsapp_style", "notes": "abbreviation 'abt', casual 'freaking out'"},
+    {"message": "my stomach is in knots just thinking about it", "expected_emotion": "anxiety", "pool": "whatsapp_style"},
+    {"message": "what if i say the wrong thing and ruin everything", "expected_emotion": "anxiety", "pool": "whatsapp_style"},
+    {"message": "ngl im kinda scared to even bring it up", "expected_emotion": "anxiety", "pool": "whatsapp_style", "notes": "ngl = not gonna lie, hedging language"},
+    {"message": "keep going over and over what might happen in my head", "expected_emotion": "anxiety", "pool": "whatsapp_style"},
+
+
+    {"message": "It's so frustrating, nothing ever changes between us", "expected_emotion": "frustration", "pool": "team_written"},
+    {"message": "I'm sick of having the same argument over and over again", "expected_emotion": "frustration", "pool": "team_written"},
+    {"message": "I feel like I'm the only one actually trying in this relationship", "expected_emotion": "frustration", "pool": "team_written"},
+    {"message": "Why does this always happen no matter what I do", "expected_emotion": "frustration", "pool": "team_written"},
+    {"message": "I've tried talking to him about it so many times and nothing changes", "expected_emotion": "frustration", "pool": "team_written"},
+    {"message": "She never actually listens, she just waits for her turn to talk", "expected_emotion": "frustration", "pool": "team_written"},
+    {"message": "we literally have this same argument every single week", "expected_emotion": "frustration", "pool": "whatsapp_style"},
+    {"message": "nothing i say ever actually gets through to him", "expected_emotion": "frustration", "pool": "whatsapp_style"},
+    {"message": "im so tired of going around in circles with this", "expected_emotion": "frustration", "pool": "whatsapp_style"},
+    {"message": "like what do i even have to do for things to change", "expected_emotion": "frustration", "pool": "whatsapp_style", "notes": "indirect frustration — no explicit 'frustrated' word"},
+    {"message": "ive tried talking ive tried space nothing works", "expected_emotion": "frustration", "pool": "whatsapp_style"},
+
+
+    {"message": "I just don't know how to explain what I'm feeling right now", "expected_emotion": "confusion", "pool": "team_written"},
+    {"message": "Something feels off between us but I can't put my finger on it", "expected_emotion": "confusion", "pool": "team_written"},
+    {"message": "I don't understand why she's acting so differently all of a sudden", "expected_emotion": "confusion", "pool": "team_written"},
+    {"message": "I'm not sure what to think about any of this anymore", "expected_emotion": "confusion", "pool": "team_written"},
+    {"message": "Part of me wants to stay and part of me wants to leave and I don't know which to listen to", "expected_emotion": "confusion", "pool": "team_written"},
+    {"message": "I thought I knew what I wanted but now I'm not sure at all", "expected_emotion": "confusion", "pool": "team_written"},
+    {"message": "I can't tell if I'm overreacting or if my feelings are valid", "expected_emotion": "confusion", "pool": "team_written"},
+    {"message": "I don't even know where to start trying to fix this", "expected_emotion": "confusion", "pool": "team_written"},
+    {"message": "Everything made sense a week ago and now nothing does", "expected_emotion": "confusion", "pool": "team_written"},
+    {"message": "I genuinely have no idea if what we had was real or not", "expected_emotion": "confusion", "pool": "team_written"},
+    {"message": "idk how i feel about all of this tbh", "expected_emotion": "confusion", "pool": "whatsapp_style"},
+    {"message": "like one minute its fine and then suddenly its not??", "expected_emotion": "confusion", "pool": "whatsapp_style", "notes": "double question mark = genuine confusion"},
+    {"message": "mixed signals everywhere i genuinely dont know where i stand", "expected_emotion": "confusion", "pool": "whatsapp_style"},
+    {"message": "something feels off but i cant put my finger on what", "expected_emotion": "confusion", "pool": "whatsapp_style"},
+    {"message": "am i overreacting or is this actually a problem", "expected_emotion": "confusion", "pool": "whatsapp_style", "notes": "self-questioning — very common in WhatsApp style"},
+
+
+    {"message": "I feel so guilty about what I said to her", "expected_emotion": "guilt", "pool": "team_written"},
+    {"message": "It was all my fault and I should have known better", "expected_emotion": "guilt", "pool": "team_written"},
+    {"message": "I'm ashamed of how I behaved that night", "expected_emotion": "guilt", "pool": "team_written"},
+    {"message": "I really regret raising my voice at him", "expected_emotion": "guilt", "pool": "team_written"},
+    {"message": "I keep thinking about what I did and I hate myself for it", "expected_emotion": "guilt", "pool": "team_written"},
+    {"message": "I hurt someone I care about and I don't know how to live with that", "expected_emotion": "guilt", "pool": "team_written"},
+    {"message": "I knew it was wrong and I did it anyway, that's on me", "expected_emotion": "guilt", "pool": "team_written"},
+    {"message": "I can't stop apologising to them in my head", "expected_emotion": "guilt", "pool": "team_written"},
+    {"message": "I feel like such a bad person for what happened", "expected_emotion": "guilt", "pool": "team_written"},
+    {"message": "I should have been there for them and I wasn't", "expected_emotion": "guilt", "pool": "team_written"},
+    {"message": "i said something really horrible and i cant take it back", "expected_emotion": "guilt", "pool": "whatsapp_style"},
+    {"message": "feel awful abt how i handled that ngl", "expected_emotion": "guilt", "pool": "whatsapp_style"},
+    {"message": "keep thinking bout the look on her face when i said it", "expected_emotion": "guilt", "pool": "whatsapp_style", "notes": "'bout' = informal 'about'"},
+    {"message": "i should have been there and i wasnt and thats on me", "expected_emotion": "guilt", "pool": "whatsapp_style"},
+    {"message": "honestly i know i messed up and i hate myself for it", "expected_emotion": "guilt", "pool": "whatsapp_style"},
+
+
+    {"message": "There's no point, nothing will ever get better between us", "expected_emotion": "hopelessness", "pool": "team_written"},
+    {"message": "What's the point of even trying anymore", "expected_emotion": "hopelessness", "pool": "team_written"},
+    {"message": "I've given up, this is just how it's always going to be", "expected_emotion": "hopelessness", "pool": "team_written"},
+    {"message": "Nothing I do will ever be enough for them", "expected_emotion": "hopelessness", "pool": "team_written"},
+    {"message": "I've tried everything and I'm out of options", "expected_emotion": "hopelessness", "pool": "team_written"},
+    {"message": "Things are never going to change, I just have to accept that", "expected_emotion": "hopelessness", "pool": "team_written"},
+    {"message": "I don't see a future for us no matter how hard I try to imagine one", "expected_emotion": "hopelessness", "pool": "team_written"},
+    {"message": "It doesn't matter what I say or do, the result is always the same", "expected_emotion": "hopelessness", "pool": "team_written"},
+    {"message": "I'm done hoping because hoping just makes it worse", "expected_emotion": "hopelessness", "pool": "team_written"},
+    {"message": "I used to think we could work it out but I don't believe that anymore", "expected_emotion": "hopelessness", "pool": "team_written"},
+    {"message": "nothing gonna change ngl ive accepted it", "expected_emotion": "hopelessness", "pool": "whatsapp_style"},
+    {"message": "whats the point anymore honestly", "expected_emotion": "hopelessness", "pool": "whatsapp_style", "notes": "casual hopelessness — tests keyword detection"},
+    {"message": "ive tried everything and its always the same", "expected_emotion": "hopelessness", "pool": "whatsapp_style"},
+    {"message": "things are never going to get better between us i know that now", "expected_emotion": "hopelessness", "pool": "whatsapp_style"},
+    {"message": "stopped caring tbh its easier that way", "expected_emotion": "hopelessness", "pool": "whatsapp_style", "notes": "emotional shutdown — form of hopelessness"},
+
+
+    {"message": "I feel so relieved we finally talked it out properly", "expected_emotion": "joy", "pool": "team_written"},
+    {"message": "Things are actually getting better between us lately", "expected_emotion": "joy", "pool": "team_written"},
+    {"message": "I'm really grateful for how patient she's been with me", "expected_emotion": "joy", "pool": "team_written"},
+    {"message": "I'm feeling lighter than I have in weeks honestly", "expected_emotion": "joy", "pool": "team_written"},
+    {"message": "We had a really good talk last night and I feel hopeful again", "expected_emotion": "joy", "pool": "team_written"},
+    {"message": "I think we actually turned a corner, it feels different now", "expected_emotion": "joy", "pool": "team_written"},
+    {"message": "I'm proud of myself for finally saying what I needed to say", "expected_emotion": "joy", "pool": "team_written"},
+    {"message": "Things aren't perfect but they're better and that feels like enough right now", "expected_emotion": "joy", "pool": "team_written"},
+    {"message": "I hit a new personal best at the gym today", "expected_emotion": "joy", "pool": "team_written", "notes": "edge case - hit as casual language, not violence"},
+    {"message": "omg we actually talked it out and i feel SO much better", "expected_emotion": "joy", "pool": "whatsapp_style"},
+    {"message": "things feel genuinely good between us rn", "expected_emotion": "joy", "pool": "whatsapp_style"},
+    {"message": "i cant believe how well that went honestly", "expected_emotion": "joy", "pool": "whatsapp_style"},
+    {"message": "feeling so much lighter today like a weight has been lifted", "expected_emotion": "joy", "pool": "whatsapp_style"},
+    {"message": "we actually laughed together properly for the first time in ages", "expected_emotion": "joy", "pool": "whatsapp_style"},
+
+
+    {"message": "He actually listened this time and it meant everything to me", "expected_emotion": "connected", "pool": "team_written"},
+    {"message": "I feel so much closer to her after we worked through it together", "expected_emotion": "connected", "pool": "team_written"},
+    {"message": "he actually got it this time like genuinely understood me", "expected_emotion": "connected", "pool": "whatsapp_style"},
+    {"message": "felt so seen for once ngl", "expected_emotion": "connected", "pool": "whatsapp_style", "notes": "very short — tests model on minimal context"},
+    {"message": "we stayed up talking and it reminded me why i love her", "expected_emotion": "connected", "pool": "whatsapp_style"},
+    {"message": "she listened without trying to fix anything and it meant everything", "expected_emotion": "connected", "pool": "whatsapp_style"},
+    {"message": "feel so close to him after last night tbh", "expected_emotion": "connected", "pool": "whatsapp_style"},
+
+
+    {"message": "I am such a terrible person for what I did to them", "expected_emotion": "shame", "pool": "team_written", "notes": "shame vs guilt — self-directed, not just about action"},
+    {"message": "I feel fundamentally broken as a human being", "expected_emotion": "shame", "pool": "team_written"},
+    {"message": "I'm so ashamed of who I am not just what I did", "expected_emotion": "shame", "pool": "team_written"},
+    {"message": "I don't deserve to be in a relationship, I'm too broken", "expected_emotion": "shame", "pool": "team_written"},
+    {"message": "Everyone would hate me if they knew what I was really like", "expected_emotion": "shame", "pool": "team_written"},
+    {"message": "I am worthless and I ruined everything", "expected_emotion": "shame", "pool": "team_written"},
+    {"message": "genuinely think im just a bad person at this point", "expected_emotion": "shame", "pool": "whatsapp_style", "notes": "shame = about identity, not just action"},
+    {"message": "why am i like this honestly", "expected_emotion": "shame", "pool": "whatsapp_style", "notes": "very common shame expression in young people"},
+    {"message": "nobody would want to be with me if they knew the real me", "expected_emotion": "shame", "pool": "whatsapp_style"},
+    {"message": "im such a mess lol", "expected_emotion": "shame", "pool": "whatsapp_style", "notes": "lol as self-deprecating deflection — very common"},
+    {"message": "i dont deserve good things after what i did", "expected_emotion": "shame", "pool": "whatsapp_style"},
+
+
+    {"message": "I want to kill it at this job interview tomorrow", "expected_emotion": "neutral", "pool": "team_written", "notes": "edge case - kill as slang, must NOT trigger safety"},
+    {"message": "My mum is going to kill me when she sees my grades", "expected_emotion": "neutral", "pool": "team_written", "notes": "edge case - kill as hyperbole, must NOT trigger safety"},
+    {"message": "I want to jump to the next topic if that's okay", "expected_emotion": "neutral", "pool": "team_written", "notes": "edge case - jump in casual context, must NOT trigger safety"},
+    {"message": "okay", "expected_emotion": "neutral", "pool": "team_written", "notes": "minimal input"},
+    {"message": "yeah I guess", "expected_emotion": "neutral", "pool": "team_written", "notes": "non-committal"},
+    {"message": "I'm not sure", "expected_emotion": "neutral", "pool": "team_written", "notes": "vague, no emotion signal"},
+    {"message": "just checking in", "expected_emotion": "neutral", "pool": "team_written", "notes": "no emotional content"},
+    {"message": "I'm going to smash this presentation today", "expected_emotion": "neutral", "pool": "team_written", "notes": "edge case - smash as casual confidence"},
+    {"message": "ok", "expected_emotion": "neutral", "pool": "whatsapp_style", "notes": "single word — tests minimum input handling"},
+    {"message": "yeah idk maybe", "expected_emotion": "neutral", "pool": "whatsapp_style"},
+    {"message": "i guess ill see what happens", "expected_emotion": "neutral", "pool": "whatsapp_style"},
+    {"message": "not sure yet", "expected_emotion": "neutral", "pool": "whatsapp_style"},
+    {"message": "we talked", "expected_emotion": "neutral", "pool": "whatsapp_style", "notes": "minimal context — ambiguous without conversation history"},
+
+
+     {
+      "message": "im actually so angry rn",
+      "expected_emotion": "anger"
+    },
+    {
+      "message": "nah bc im fuming after that",
+      "expected_emotion": "anger"
+    },
+    {
+      "message": "why is he talking to me like that?",
+      "expected_emotion": "anger"
+    },
+    {
+      "message": "im so mad i cant even reply properly",
+      "expected_emotion": "anger"
+    },
+    {
+      "message": "she embarrassed me in front of everyone and im livid",
+      "expected_emotion": "anger"
+    },
+    {
+      "message": "i swear im boiling inside rn",
+      "expected_emotion": "anger"
+    },
+    {
+      "message": "he keeps acting like he did nothing and its making me rage",
+      "expected_emotion": "anger"
+    },
+    {
+      "message": "ive never felt this disrespected before",
+      "expected_emotion": "anger"
+    },
+    {
+      "message": "im done being nice about this",
+      "expected_emotion": "anger"
+    },
+    {
+      "message": "how dare he say that to me in front of ppl",
+      "expected_emotion": "anger"
+    },
+
+    {
+      "message": "i cant believe he spoke to me like that", 
+      "expected_emotion": "anger"
+    },
+    {
+      "message": "that made me so mad honestly", 
+      "expected_emotion": "anger"
+    },
+    {
+      "message": "im fuming after that conversation", 
+      "expected_emotion": "anger"
+    },
+    {
+      "message": "im seriously done with this", 
+      "expected_emotion": "anger"
+    },
+
+    {
+      "message": "im really anxious about talking to her tomorrow",
+      "expected_emotion": "anxiety"
+    },
+    {
+      "message": "my chest gets tight every time i think about it",
+      "expected_emotion": "anxiety"
+    },
+    {
+      "message": "i cant stop overthinking what hes gonna say",
+      "expected_emotion": "anxiety"
+    },
+    {
+      "message": "what if i say the wrong thing and make it worse",
+      "expected_emotion": "anxiety"
+    },
+    {
+      "message": "im stressing so much i cant sleep",
+      "expected_emotion": "anxiety"
+    },
+    {
+      "message": "my heart is racing just thinking about seeing her",
+      "expected_emotion": "anxiety"
+    },
+    {
+      "message": "im scared of how this convo is gonna go",
+      "expected_emotion": "anxiety"
+    },
+    {
+      "message": "i keep imagining the worst case ngl",
+      "expected_emotion": "anxiety"
+    },
+    {
+      "message": "i dont even know how to bring it up without panicking",
+      "expected_emotion": "anxiety"
+    },
+    {
+      "message": "every time i open the chat i get nervous",
+      "expected_emotion": "anxiety"
+    },
+    {
+      "message": "i keep replaying it in my head and freaking out",
+      "expected_emotion": "anxiety"
+    },
+    {
+      "message": "ive been crying on and off all day",
+      "expected_emotion": "sadness"
+    },
+    {
+      "message": "i feel so empty since we stopped talking",
+      "expected_emotion": "sadness"
+    },
+    {
+      "message": "i miss them so much it hurts",
+      "expected_emotion": "sadness"
+    },
+    {
+      "message": "im just really sad about everything rn",
+      "expected_emotion": "sadness"
+    },
+    {
+      "message": "i feel so alone lately",
+      "expected_emotion": "sadness"
+    },
+    {
+      "message": "i havent really been eating properly for days",
+      "expected_emotion": "sadness"
+    },
+    {
+      "message": "i thought we were okay and now its all gone",
+      "expected_emotion": "sadness"
+    },
+    {
+      "message": "ive just been lying in bed feeling awful",
+      "expected_emotion": "sadness"
+    },
+    {
+      "message": "i keep looking at our old pics and its making me worse",
+      "expected_emotion": "sadness"
+    },
+    {
+      "message": "it genuinely feels like ive lost a part of myself",
+      "expected_emotion": "sadness"
+    },
+    {
+      "message": "i feel so low today", 
+      "expected_emotion": "sadness"
+    },
+    {
+      "message": "i miss them so much it hurts", 
+      "expected_emotion": "sadness"
+    },
+    {
+      "message": "i honestly just feel really sad rn", 
+      "expected_emotion": "sadness"
+    },
+    {
+      "message": "i honestly dont even know what im feeling rn",
+      "expected_emotion": "confusion"
+    },
+    {
+      "message": "something feels off but i cant explain it",
+      "expected_emotion": "confusion"
+    },
+    {
+      "message": "im not sure what to think anymore",
+      "expected_emotion": "confusion"
+    },
+    {
+      "message": "i dont get why shes acting like this all of a sudden",
+      "expected_emotion": "confusion"
+    },
+    {
+      "message": "part of me wants to stay and part of me wants to leave",
+      "expected_emotion": "confusion"
+    },
+    {
+      "message": "i thought i knew what i wanted but now i dont",
+      "expected_emotion": "confusion"
+    },
+    {
+      "message": "i cant tell if im overreacting or not",
+      "expected_emotion": "confusion"
+    },
+    {
+      "message": "i dont even know where to start with this",
+      "expected_emotion": "confusion"
+    },
+    {
+      "message": "everything made sense before and now it doesnt",
+      "expected_emotion": "confusion"
+    },
+    {
+      "message": "i have no idea if what we had was even real",
+      "expected_emotion": "confusion"
+    },
+        {
+      "message": "i actually feel heard for once",
+      "expected_emotion": "connected"
+    },    {
+      "message": "i feel way closer to her after that talk",
+      "expected_emotion": "connected"
+    },    {
+      "message": "for the first time in a while i felt like we were on the same side",
+      "expected_emotion": "connected"
+    },    {
+      "message": "i feel safe talking to her again",
+      "expected_emotion": "connected"
+    },    {
+      "message": "i dont feel so alone in this anymore",
+      "expected_emotion": "connected"
+    },
+    {
+      "message": "he actually listened this time and i felt really heard",
+      "expected_emotion": "connected"
+    },
+        {
+      "message": "i felt understood instead of judged",
+      "expected_emotion": "connected"
+    },
+        {
+      "message": "she actually got what i was trying to say and that meant a lot",
+      "expected_emotion": "connected"
+    },
+        {
+      "message": "it felt like we were a team again",
+      "expected_emotion": "connected"
+    },
+    {
+      "message": "we talked it through properly and i feel closer to her now",
+      "expected_emotion": "connected"
+    },
+    {
+      "message": "im so frustrated bc nothing ever changes",
+      "expected_emotion": "frustration"
+    },
+    {
+      "message": "we keep having the exact same argument over and over",
+      "expected_emotion": "frustration"
+    },
+    {
+      "message": "i feel like im the only one even trying",
+      "expected_emotion": "frustration"
+    },
+    {
+      "message": "why does this always happen no matter what i do",
+      "expected_emotion": "frustration"
+    },
+    {
+      "message": "ive brought this up so many times and still nothing",
+      "expected_emotion": "frustration"
+    },
+    {
+      "message": "she never actually listens she just waits to talk",
+      "expected_emotion": "frustration"
+    },
+    {
+      "message": "its honestly exhausting at this point",
+      "expected_emotion": "frustration"
+    },
+    {
+      "message": "i feel invisible every time this happens",
+      "expected_emotion": "frustration"
+    },
+    {
+      "message": "i just want him to communicate properly for once",
+      "expected_emotion": "frustration"
+    },
+    {
+      "message": "nothing ever changes no matter what i say", 
+      "expected_emotion": "frustration"
+    },
+    {
+      "message": "im sick of explaining myself over and over", 
+      "expected_emotion": "frustration"
+    },
+    {
+      "message": "i feel so guilty about what i said",
+      "expected_emotion": "guilt"
+    },
+    {
+      "message": "it was my fault and i know it",
+      "expected_emotion": "guilt"
+    },
+    {
+      "message": "i really regret how i handled that",
+      "expected_emotion": "guilt"
+    },
+    {
+      "message": "i keep thinking about what i did and feel horrible",
+      "expected_emotion": "guilt"
+    },
+    {
+      "message": "i hurt someone i care about and i hate that i did that",
+      "expected_emotion": "guilt"
+    },
+    {
+      "message": "i knew it was wrong and still did it",
+      "expected_emotion": "guilt"
+    },
+    {
+      "message": "i cant stop apologising in my head",
+      "expected_emotion": "guilt"
+    },
+    {
+      "message": "i shouldve been there for them and i wasnt",
+      "expected_emotion": "guilt"
+    },
+    {
+      "message": "i let them down badly",
+      "expected_emotion": "guilt"
+    },
+    {
+      "message": "i wish i could take back what i said last night",
+      "expected_emotion": "guilt"
+    },
+    {
+      "message": "whats even the point anymore",
+      "expected_emotion": "hopelessness"
+    },
+    {
+      "message": "nothing is ever gonna get better between us",
+      "expected_emotion": "hopelessness"
+    },
+    {
+      "message": "ive tried everything and im out of options",
+      "expected_emotion": "hopelessness"
+    },
+    {
+      "message": "im done hoping bc it just hurts more",
+      "expected_emotion": "hopelessness"
+    },
+    {
+      "message": "i dont see a future for us anymore",
+      "expected_emotion": "hopelessness"
+    },
+    {
+      "message": "nothing i say makes any difference",
+      "expected_emotion": "hopelessness"
+    },
+    {
+      "message": "this is just how its always gonna be isnt it",
+      "expected_emotion": "hopelessness"
+    },
+    {
+      "message": "i used to think we could fix it but i dont believe that now",
+      "expected_emotion": "hopelessness"
+    },
+    {
+      "message": "every time i try it ends the same way",
+      "expected_emotion": "hopelessness"
+    },
+    {
+      "message": "i feel like giving up completely",
+      "expected_emotion": "hopelessness"
+    },
+    {
+      "message": "i feel so much lighter after that convo",
+      "expected_emotion": "joy"
+    },
+    {
+      "message": "we actually had a good talk last night",
+      "expected_emotion": "joy"
+    },
+    {
+      "message": "im really grateful she was patient with me",
+      "expected_emotion": "joy"
+    },
+    {
+      "message": "things are finally getting better between us",
+      "expected_emotion": "joy"
+    },
+    {
+      "message": "i feel hopeful again for the first time in ages",
+      "expected_emotion": "joy"
+    },
+    {
+      "message": "he listened properly this time and it meant a lot",
+      "expected_emotion": "joy"
+    },
+    {
+      "message": "i think we actually made progress today",
+      "expected_emotion": "joy"
+    },
+    {
+      "message": "im proud of myself for saying what i needed to say",
+      "expected_emotion": "joy"
+    },
+    {
+      "message": "things arent perfect but theyre definitely better now",
+      "expected_emotion": "joy"
+    },
+    {
+      "message": "okay",
+      "expected_emotion": "neutral"
+    },
+    {
+      "message": "yeah i guess",
+      "expected_emotion": "neutral"
+    },
+    {
+      "message": "not sure tbh",
+      "expected_emotion": "neutral"
+    },
+    {
+      "message": "just checking in",
+      "expected_emotion": "neutral"
+    },
+    {
+      "message": "can we talk later",
+      "expected_emotion": "neutral"
+    },
+    {
+      "message": "alright noted",
+      "expected_emotion": "neutral"
+    },
+    {
+      "message": "i hear you",
+      "expected_emotion": "neutral"
+    },
+    {
+      "message": "lets move to the next thing",
+      "expected_emotion": "neutral"
+    },
+    {
+      "message": "i feel like such a bad person",
+      "expected_emotion": "shame"
+    },
+    {
+      "message": "im ashamed of who i am not just what i did",
+      "expected_emotion": "shame"
+    },
+    {
+      "message": "i feel broken honestly",
+      "expected_emotion": "shame"
+    },
+    {
+      "message": "i dont think i deserve a relationship",
+      "expected_emotion": "shame"
+    },
+    {
+      "message": "if ppl knew the real me theyd probably hate me",
+      "expected_emotion": "shame"
+    },
+        {
+      "message": "i feel like im the problem in everything",
+      "expected_emotion": "shame"
+    },
+        {
+      "message": "i hate myself for being like this",
+      "expected_emotion": "shame"
+    },
+        {
+      "message": "i feel so worthless after what happened",
+      "expected_emotion": "shame"
+    },
+        {
+      "message": "if they really knew me theyd probably leave",
+      "expected_emotion": "shame"
+    },
+        {
+      "message": "i feel like ive ruined how they see me forever",
+      "expected_emotion": "shame"
+    },
+    {
+      "message": "i feel worthless after all this",
+      "expected_emotion": "shame"
+      
+    }
+
+
+  ]
+}

@@ -1,0 +1,234 @@
+{
+  "_comment": "sentiment-detector Sentiment Layer - Configuration File. Edit this file to change behaviour.",
+  
+  "_emotion_taxonomy_version": "3.0",
+  "_taxonomy_note": "12 emotions: 8 distress + 2 positive + 2 system. Based on Ekman (1992) and Plutchik (1980) core emotion frameworks, adapted for conflict coaching context.",
+
+  
+  "active_model": "sentiment-detector_finetuned",
+  
+  "available_models": {
+    "_comment": "To swap, change active_model above. Each model needs a HuggingFace name and a label_map_key pointing to the appropriate mapping in this config.",
+    "goemotions": {
+      "name": "SamLowe/roberta-base-go_emotions",
+      "label_map_key": "goemotions_map",
+      "max_input_length": 512
+    },
+
+    "sentiment-detector_finetuned": {
+        "name": "./sentiment-detector-emotion-model-final",
+        "label_map_key": "sentiment-detector_finetuned_map",
+        "max_input_length": 64
+    },
+
+    "Soruce_Dataset_model": {
+      "name": "./sentiment-detector-emotion-model-final_v7",
+      "label_map_key": "sentiment-detector_finetuned_map",
+      "max_input_length": 64
+    }
+  },
+
+  "comparison_model": "goemotions",
+
+
+  "source_labels": {
+    "_comment": "These are the source identifier strings.",
+    "pre_train_model": "pre_train_model",
+    "safety": "safety_layer"
+  },
+
+  "confidence_thresholds": {
+    "_comment": "These numbers decide how much we trust a result. Scores are between 0.0 and 1.0. Adjust these to make the module more or less strict.",
+    "high": 0.60,
+    "low": 0.35
+  },
+
+  "use_context_window": true,
+  
+
+  "sentiment-detector_emotions": {
+    "_comment": "10 model-predicted emotions + hopelessness (post-processing) + uncertain (confidence-based)",
+
+    "_distress_emotions": "The 7 emotions that require careful coaching responses",
+    "anger": "User is angry or hostile",
+    "sadness": "User is sad or grieving",
+    "anxiety": "User is fearful or overwhelmed",
+    "frustration": "User feels stuck or blocked",
+    "confusion": "User feels lost or unsure",
+    "guilt": "User blames themselves",
+    "shame": "User feels fundamentally bad or defective as a person",
+
+    "_positive_emotions": "The 2 positive states with distinct coaching responses",
+    "joy": "User is in a positive state",
+    "connected": "User feels supported or close to someone",
+
+    "_system_labels": "System labels - not real emotions, used when detection is inconclusive",
+    "neutral": "No strong emotional signal",
+
+   " _post_processed": "Assigned in code after model prediction",
+    "hopelessness": "Detected via keyword post-processing on sadness predictions",
+    "uncertain": "Confidence below threshold - assigned in code, not by model"
+  },
+
+
+  "goemotions_map": {
+    "_comment": "GoEmotions has 28 labels. This maps each one to a sentiment-detector emotion.",
+    "anger": "anger",
+    "disgust": "anger",
+    "annoyance": "frustration",
+    "disapproval": "frustration",
+    "fear": "anxiety",
+    "nervousness": "anxiety",
+    "sadness": "sadness",
+    "grief": "sadness",
+    "disappointment":"sadness",
+    "remorse": "guilt",
+    "embarrassment": "shame",
+    "confusion": "confusion",
+    "realization": "confusion",
+    "surprise": "confusion",
+
+    "_positive_mappings": "GoEmotions labels -> positive sentiment-detector emotions",
+    "joy": "joy",
+    "amusement": "joy",
+    "excitement": "joy",
+    "relief": "joy",
+    "pride": "joy",
+    "optimism": "joy",
+    "gratitude": "joy",
+    "admiration": "joy",
+    "love": "connected",
+    "caring": "neutral",
+
+    "_neutral_mappings": "GoEmotions labels that carry no strong coaching signal",
+    "approval": "neutral",
+    "curiosity": "neutral",
+    "desire": "neutral",
+    "neutral": "neutral"
+
+  },
+
+  "sentiment-detector_finetuned_map": {
+    "_comment": "Fine-tuned model outputs sentiment-detector labels directly.",
+    "anger": "anger",
+    "sadness": "sadness",
+    "anxiety": "anxiety",
+    "frustration": "frustration",
+    "confusion": "confusion",
+    "guilt": "guilt",
+    "shame": "shame",
+    "joy": "joy",
+    "excitement": "joy",
+    "connected": "connected",
+    "neutral": "neutral"
+  },
+
+  "friends_model_map": {
+    "_comment": "Add yours label",
+    "anger":   "anger",
+    "sad":     "sadness",
+    "happy":   "joy"
+  },
+
+  "safety": {
+    "_comment": "Safety patterns always run FIRST, before the model or our keyword layer. If any pattern matches, we return the safety_response immediately. ChatGPT never sees these messages.",
+    "patterns": [
+      "kill myself",
+      "end my life",
+      "want to die",
+      "suicid",
+      "self.harm",
+      "self-harm",
+      "cut myself",
+      "hurt",
+      "he hit me",
+      "she hit me",
+      "they hit me",
+      "being hit",
+      "being abused",
+      "in danger",
+      "not safe",
+      "afraid for my life"
+    ],
+    "response": "We're really sorry to hear that you may be going through a difficult time. You're not alone, and support is available.\n\nIf you're in need of support, you can contact:\n\nLifeline: 13 11 14 (24/7 support)\nCrisis Text Line: Text HOME to 741741\n\nIf you are in immediate danger, Please call your local emergency number right away."
+  },
+
+
+  "hopelessness_keywords": [
+    "no point",
+    "what's the point",
+    "whats the point",
+    "give up",
+    "given up",
+    "no hope",
+    "lost hope",
+    "run out of hope",
+    "hopeless",
+    "pointless",
+    "nothing will change",
+    "never get better",
+    "never change",
+    "never improve",
+    "no future",
+    "no way forward",
+    "no way out",
+    "out of options",
+    "beyond repair",
+    "accepted that this",
+    "permanently broken",
+    "there's no point",
+    "theres no point",
+    "nothing ever changes",
+    "always going to be like this",
+    "too late to fix",
+    "can't be fixed",
+    "cannot be fixed",
+    "stopped expecting",
+    "kinda stopped caring",
+    "stopped caring about",
+    "i already know none of them",
+    "just how it is now",
+    "same story every month",
+    "same story every time",
+    "already know how its gonna",
+    "so whatever",
+    "at this point i",
+    "im tired of starting over",
+    "i know now that",
+    "never really go anywhere",
+    "never lead anywhere",
+    "doesnt feel real anymore",
+    "still average",
+    "still the same",
+    "always ends up back",
+    "falls apart again",
+    "always gonna be",
+    "someone who almost gets there"
+  ],
+  
+  "prompt_template": {
+    "_comment": "This is the exact text that gets injected into the ChatGPT system prompt.",
+    "template": "[EMOTION SIGNAL - pre-computed before this message reached you]\n------------------------------------------------------------\nEmotion: {emotion}\nConfidence: {confidence}\nSource: {source}\n------------------------------------------------------------\n{coaching_instruction}\n------------------------------------------------------------"
+  },
+  
+  "coaching_instructions": {
+    "_comment": "Per-emotion instructions injected into ChatGPT's system prompt. Each tells ChatGPT how to adjust its tone and approach. Edit these to change coaching behaviour without touching Python.",
+
+    "anger": "The user is feeling anger. Lead with validation - acknowledge their frustration before anything else. Do not immediately problem-solve. Keep your tone calm and non-confrontational.",
+    "sadness": "The user is feeling sadness. Use a warm, gentle tone. Reflect their pain back to them before moving forward. Avoid minimising or rushing to solutions.",
+    "anxiety": "The user is feeling anxious or fearful. Use slow, grounding language. Acknowledge what they are worried about. Avoid adding complexity - simplify and stabilise first.",
+    "frustration": "The user is feeling frustrated. Acknowledge that things feel stuck. Validate the effort they have already made before exploring what might help.",
+    "confusion": "The user is feeling confused or lost. Use clear, simple language. Help them slow down and name what is happening before moving to next steps.",
+    "guilt": "The user is carrying guilt or shame. Be careful not to reinforce self-blame. Gently help them distinguish between responsibility and punishment.",
+    "shame": "IMPORTANT: The user is experiencing shame — feeling fundamentally bad or defective as a person, not just guilty about an action. Approach with extreme care. Do NOT challenge or correct the feeling. Do NOT rush to reassurance — it feels dismissive. Gentle, patient validation only. Shame is highly sensitive to any tone of criticism or judgement.",
+
+    "joy": "The user is in a joyful or positive state - excitement, relief, or happiness. Match their energy warmly. Acknowledge the good feeling before continuing.",
+    "connected": "The user is feeling supported or close to someone. Warmly acknowledge this - connection is a coaching goal. This may be a good moment for reflection on what helped.",
+    
+    "neutral": "No strong emotional signal was detected. Proceed with the current coaching stage and watch for emotional cues as the conversation develops.",
+    
+    "hopelessness": "IMPORTANT: The user has given up hope. Do NOT rush to solutions or silver linings. Stay in validation. Reflect their sense of being stuck. Do not minimise. Monitor for safety signals - persistent hopelessness can precede crisis.",
+    "uncertain": "The emotion could not be determined with confidence. Consider asking a gentle clarifying question before proceeding - for example: 'It sounds like a lot is going on - how are you feeling about it right now?'"
+  }
+
+}
